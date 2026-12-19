@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import Sidebar from './components/sidebar/Sidebar';
+import Header from './components/header/Header';
 
 const App = () => {
 
@@ -22,7 +23,7 @@ const App = () => {
     />
 
     <div className="main-content">
-      
+      <Header />
     </div>
   </div>
   );
