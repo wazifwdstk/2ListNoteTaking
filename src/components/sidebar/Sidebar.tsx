@@ -1,6 +1,6 @@
 import React from 'react';
 import './Sidebar.css';
-import {Search, Star, Heart} from "lucide-react";
+import {Search, Star, Heart, Trash2} from "lucide-react";
 
 const Sidebar = () => {
     return (
@@ -17,6 +17,11 @@ const Sidebar = () => {
             <button className="sidebar-btn" type="button">
                 <Heart size={20} />
                 <span>Favourites</span>
+            </button>
+
+            <button className="sidebar-btn" type="button">
+                <Trash2 size={20} />
+                <span>Trash</span>
             </button>
         </div>
     );
