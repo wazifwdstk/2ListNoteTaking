@@ -3,7 +3,9 @@ import Sidebar from './components/sidebar/Sidebar';
 
 const App = () => {
 
-  const [theme, setTheme] = React.useState('');
+  const [theme, setTheme] = React.useState( () => {
+    return localStorage.getItem('note-theme') || 'dark'
+});
 
   const toggleTheme = () => setTheme(t => t=== 'dark' ? 'light' : 'dark');
 
