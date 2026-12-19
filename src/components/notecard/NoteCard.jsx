@@ -29,6 +29,14 @@ const NoteCard = () => {
                 </button>
                 </div>
             </div>
+
+            <div className="note-content">
+                walk at 6:00 am for 30 minutes
+            </div>
+
+            <div className="note-footer">
+                <span>{"today"}</span>
+            </div>
         </div>
     )
 }
