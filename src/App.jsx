@@ -114,14 +114,13 @@ const App = () => {
     {
       editingNote && (
         <EditorModal
-          note=(note)
+          note={note}
           onSave = {saveNote}
           onClose = {() => setEditingNote(null)}
-
-
-      )
+         /> 
+        )
     }
-  </div>
+    </div>
   );
 }
 

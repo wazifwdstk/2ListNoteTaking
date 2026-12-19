@@ -1,9 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Editor-Modal.css';
 import { Check, Copy, Palette, Tag as TagIcon, X } from 'lucide-react';
 import { COLORS } from '../../utils/constant';
 
-const EditorModal = () => {
+const EditorModal = ({note: initialNote, onSave, onClose}) => {
+        const [note, setNote] = useState({...initialNote});
+        const [tagInputt, seTagInput] = useState('');
+
+        const handleChange = (field, value) => {
+            setNote(prev =>({...prev, [field]: value}, date: new Date().toISOString()));
+
+        };
+    const addTag = (e) => {
+        if(e.key === 'Enter' && tagInput.trim()){
+            e.preventDefault();
+            if(!note.tags.includes(tagInput.trim()){
+                handleChange(tags, [...note.tag, tagInput.trim()]);
+            }
+            setTagInput("");
+        }   
+    }
+
+    const removeTag = (tag) => {
+        handleChange
+    }
     return (
     <div className="modal-overlay">
         <div className="editor-modal glass" style={{ background: 'var(--glass-bg-color)' }}>
