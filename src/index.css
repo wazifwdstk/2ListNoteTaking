@@ -52,13 +52,13 @@ body{
     border-radius: 16px;
 }
 
-.glass{
-    background-color: var(--glass-bg-color);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border-color);
-    box-shadow: var(--glass-shadow);
-    border-radius: 16px;
+.glass-card{
+    transition: transform 0.2s, background 0.3s;
+}
+
+.glass-card:hover{
+    transform: translateY(-4px);
+    background-color: var(--card-hover);
 }
 
 .app-container{
