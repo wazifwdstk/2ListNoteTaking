@@ -1,11 +1,18 @@
 import React from 'react';
 import './Sidebar.css';
+import {Search, Star} from "lucide-react";
 
 const Sidebar = () => {
     return (
         <div className= "sidebar glass">
-            <h2>Sidebar</h2>
-            <p>This is the sidebar content.</p>
+            <h2 style={{padding: '0.5rem 1 rem', display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
+            <Star size={24} color= 'var(--primary)' /> 2List App
+            </h2>
+
+            <button className="sidebar-btn" type="button">
+                <Search size={20} />
+                <span>All Notes</span>
+            </button>
         </div>
     );
 };
