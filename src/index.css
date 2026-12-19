@@ -14,7 +14,7 @@
     --input-bg: rgba(255, 255, 255, 0.9);
 }
 
-[dark-theme = 'dark']{
+[data-theme = 'dark']{
     --bg-color: #0f172a;
     --text-color: #f8fafc;
     --glass-bg-color: rgba(30, 41, 59, 0.1);
