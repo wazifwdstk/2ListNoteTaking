@@ -18,8 +18,13 @@ const App = () => {
     <div className="app-container">
       <Sidebar
       theme={theme}
-      toggleTheme={toggleTheme} />
+      toggleTheme={toggleTheme}
+    />
+
+    <div className="main-content">
+      
     </div>
+  </div>
   );
 }
 
