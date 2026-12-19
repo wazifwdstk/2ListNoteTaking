@@ -59,8 +59,9 @@
     border: 2px solid transparent;
 }
 
-.color-circle.active {
-    border-radius: var(--text-color);
+.colour-circle.active {
+    outline: 2px solid var(--text-color);
+    outline-offset: 2px;
 }
 
 .editor-content{

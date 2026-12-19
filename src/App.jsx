@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Sidebar from './components/sidebar/Sidebar';
 import Header from './components/header/Header';
 import NoteList from './components/notelist/NoteList';
 import EditorModal from './components/editor-modal/Editor-Modal';
+import { COLORS } from './utils/constant';
 
 const App = () => {
   const [notes, setNotes] = useState(() =>{
@@ -14,7 +15,7 @@ const App = () => {
     return localStorage.getItem('note-theme') || 'dark'
 });
 
-  const [activetab, setActiveTab] = useState('notes');
+  const [activeTab, setActiveTab] = useState('notes');
   const [searchQuery, setSearchQuery] = useState('');
   const [editingNote, setEditingNote] = useState(null);
 
@@ -22,7 +23,7 @@ const App = () => {
 
   useEffect(()=> {
     localStorage.setItem("notes-app-data", JSON.stringify(notes));
-  })
+  }, [notes]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -33,7 +34,7 @@ const App = () => {
     const newNote = {
       id: Date.now().toString(),
       title: '',
-      content: ' ',
+      content: '',
       color: COLORS[0],
       pinned: false,
       favourite: false,
@@ -56,19 +57,19 @@ const App = () => {
   }
 
   const toggleStatus = (e, id, field) => {
-    e.stopPropogation();
+    e.stopPropagation();
     setNotes(prev => prev.map(n => n.id === id ?
-      {...n, [field]: ln[field]} : n
+      {...n, [field]: !n[field]} : n
     ));
   }
 
   const moveToTrash = (e, id) => {
-    e.stopPropogation();
+    e.stopPropagation();
     setNotes(prev => prev.map(n => n.id === id ? {...n, trash: true, pinned: false, favourite: false}: n ));
   }
 
   const deleteForver = (e, id ) => {
-    e.stopPropogation();
+    e.stopPropagation();
     setNotes(prev => prev.filter(n => n.id !== id));
   }
 
@@ -84,9 +85,9 @@ const App = () => {
 
   const filterNotes = useMemo(() => {
     return notes.filter(note => {
-      if(archiveTab === 'notes') return !note.trash;
-      if(archiveTab === 'favourite') return !note.trash && note.favourite;
-      if(archiveTab === 'trash') return note.trash;
+      if(activeTab === 'notes') return !note.trash;
+      if(activeTab === 'favourite') return !note.trash && note.favourite;
+      if(activeTab === 'trash') return note.trash;
       return true; 
     }).filter(note => {
       if(!searchQuery) return true;
@@ -96,16 +97,19 @@ const App = () => {
           note.tags.some( t=> t.toLowerCase().includes(lowerQ));  
     }).sort((a, b) =>{
       if(a.pinned !== b.pinned) return b.pinned ? 1 : -1;
-      return new Date(b.date) - new Date(a.Date);
+      return new Date(b.date) - new Date(a.date);
     });
-  }, [notes, activetab, searchQuery]);
+  }, [notes, activeTab, searchQuery]);
 
   return (
     <div className="app-container">
       <Sidebar
       theme={theme}
       toggleTheme={toggleTheme}
-    />
+      activeTab= {activeTab}
+      setActiveTab= {setActiveTab}
+      exportNotes= {exportNotes}
+      />
 
     <div className="main-content">
       <Header />
@@ -114,7 +118,7 @@ const App = () => {
     {
       editingNote && (
         <EditorModal
-          note={note}
+          note={editingNote}
           onSave = {saveNote}
           onClose = {() => setEditingNote(null)}
          /> 
