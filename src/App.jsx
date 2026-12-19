@@ -62,7 +62,43 @@ const App = () => {
     ));
   }
 
-  const moveToTrash = 
+  const moveToTrash = (e, id) => {
+    e.stopPropogation();
+    setNotes(prev => prev.map(n => n.id === id ? {...n, trash: true, pinned: false, favourite: false}: n ));
+  }
+
+  const deleteForver = (e, id ) => {
+    e.stopPropogation();
+    setNotes(prev => prev.filter(n => n.id !== id));
+  }
+
+  const exportNotes = () => {
+    const dataStr = "data:text/json;charset=utf-8,"+encodeURIComponent(JSON.stringify(notes))
+    const downloadAnchorNode = document.createElement('a');
+    downloadAnchorNode.setAttribute("href", dataStr);
+    downloadAnchorNode.setAttribute("download", "notes-export.json");
+    document.body.appendChild(downloadAnchorNode);
+    downloadAnchorNode.click();
+    downloadAnchorNode.remove();
+  }
+
+  const filterNotes = useMemo(() => {
+    return notes.filter(note => {
+      if(archiveTab === 'notes') return !note.trash;
+      if(archiveTab === 'favourite') return !note.trash && note.favourite;
+      if(archiveTab === 'trash') return note.trash;
+      return true; 
+    }).filter(note => {
+      if(!searchQuery) return true;
+      const lowerQ = searchQuery.toLowerCase();
+      return note.title.toLowerCase().includes(lowerQ) ||
+          note.content.toLowerCase().includes(lowerQ) ||
+          note.tags.some( t=> t.toLowerCase().includes(lowerQ));  
+    }).sort((a, b) =>{
+      if(a.pinned !== b.pinned) return b.pinned ? 1 : -1;
+      return new Date(b.date) - new Date(a.Date);
+    });
+  }, [notes, activetab, searchQuery]);
 
   return (
     <div className="app-container">
@@ -75,8 +111,16 @@ const App = () => {
       <Header />
       <NoteList />
     </div>
-    
-    /*<EditorModal />*/
+    {
+      editingNote && (
+        <EditorModal
+          note=(note)
+          onSave = {saveNote}
+          onClose = {() => setEditingNote(null)}
+
+
+      )
+    }
   </div>
   );
 }
