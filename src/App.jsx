@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import Sidebar from './components/sidebar/Sidebar';
 import Header from './components/header/Header';
 import NoteList from './components/notelist/NoteList';
+import EditorModal from './components/editor-modal/Editor-Modal';
 
 const App = () => {
 
@@ -24,12 +25,11 @@ const App = () => {
     />
 
     <div className="main-content">
-
       <Header />
-
       <NoteList />
-      
     </div>
+    
+    <EditorModal />
   </div>
   );
 }

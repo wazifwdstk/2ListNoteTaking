@@ -1,25 +1,5 @@
-.note-card{
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    cursor: pointer;
-    height: 250px;
-    overflow: hidden;
-    position: relative;
-}
-
-.note-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-note-title{
-    font-weight: 600;
-    font-size: 1.1rem;
-    color: var(--text-color);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+.note-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
 }
