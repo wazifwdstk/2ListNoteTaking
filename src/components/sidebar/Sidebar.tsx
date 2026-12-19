@@ -1,6 +1,6 @@
 import React from 'react';
 import './Sidebar.css';
-import {Search, Star, Heart, Trash2} from "lucide-react";
+import {Search, Star, Heart, Trash2, Sun, Download} from "lucide-react";
 
 const Sidebar = () => {
     return (
@@ -23,7 +23,17 @@ const Sidebar = () => {
                 <Trash2 size={20} />
                 <span>Trash</span>
             </button>
-        </div>
+
+            <div style= {{marginTop: 'auto', display: 'flex', gap: '1rem', justifyContent: 'center'}}>
+                <button className="icon-btn" title = 'Toggle Theme'>
+                    <Sun size={20} />
+                </button>
+
+                <button className="icon-btn" title = 'Export Notes JSON'>
+                    <Download size={20} />
+                </button>
+            </div>
+        </div>     
     );
 };
 

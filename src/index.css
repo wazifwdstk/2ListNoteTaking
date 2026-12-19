@@ -63,8 +63,8 @@ body{
 
 .app-container{
     display: flex;
-    height: 100vh;
-    align-items: center;
+    min-height: 100vh;
+    align-items: stretch;
     padding: 1rem;
     gap: 1rem;
 }

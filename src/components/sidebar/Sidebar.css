@@ -1,9 +1,11 @@
 .sidebar{
     width: 250px;
+    min-height: calc(100vh - 2rem);
     display: flex;
     flex-direction: column;
     padding: 1.5rem;
     gap: 1rem;
+    border-radius: 16px;
 }
 
 .sidebar-btn{
