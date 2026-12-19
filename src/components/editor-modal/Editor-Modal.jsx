@@ -1,6 +1,6 @@
 import React from 'react';
 import './Editor-Modal.css';
-import { Check, Copy, X } from 'lucide-react';
+import { Check, Copy, Palette, X } from 'lucide-react';
 
 const EditorModal = () => {
     return (
@@ -28,7 +28,11 @@ const EditorModal = () => {
             </div>
 
             <div className="editor-toolbar">
-                
+                <Palette size={16} opacity={0.6} />
+
+                <div className="colour-picker">
+                    
+                </div>
             </div>
         </div>
     </div>
