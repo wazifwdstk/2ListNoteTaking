@@ -1,10 +1,23 @@
+import React, { useEffect } from 'react';
 import Sidebar from './components/sidebar/Sidebar';
 
-function App() {
+const App = () => {
+
+  const [theme, setTheme] = React.useState('');
+
+  const toggleTheme = () => setTheme(t => t=== 'dark' ? 'light' : 'dark');
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('note-theme', theme);
+  }, [theme]);
+
   return (
-    <main className="app-container">
-      <Sidebar />
-    </main>
+    <div className="app-container">
+      <Sidebar
+      theme={theme}
+      toggleTheme={toggleTheme} />
+    </div>
   );
 }
 

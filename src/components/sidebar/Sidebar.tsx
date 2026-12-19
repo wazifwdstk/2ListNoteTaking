@@ -1,8 +1,8 @@
 import React from 'react';
 import './Sidebar.css';
-import {Search, Star, Heart, Trash2, Sun, Download} from "lucide-react";
+import {Search, Star, Heart, Trash2, Sun, Download, Moon} from "lucide-react";
 
-const Sidebar = () => {
+const Sidebar = ({theme, toggleTheme}) => {
     return (
         <div className= "sidebar glass">
             <h2 style={{padding: '0.5rem 1 rem', display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
@@ -25,8 +25,11 @@ const Sidebar = () => {
             </button>
 
             <div style= {{marginTop: 'auto', display: 'flex', gap: '1rem', justifyContent: 'center'}}>
-                <button className="icon-btn" title = 'Toggle Theme'>
-                    <Sun size={20} />
+                <button 
+                    className="icon-btn" 
+                    onClick={toggleTheme}
+                    title = 'Toggle Theme'>
+                    {theme === 'dark' ? <Sun size={20}/> : <Moon size={20} />}
                 </button>
 
                 <button className="icon-btn" title = 'Export Notes JSON'>

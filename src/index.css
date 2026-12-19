@@ -68,3 +68,21 @@ body{
     padding: 1rem;
     gap: 1rem;
 }
+
+.icon-btn{
+    background-color: transparent;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover{
+    background-color: rgba(128, 128, 128, 0.2);
+
+}
