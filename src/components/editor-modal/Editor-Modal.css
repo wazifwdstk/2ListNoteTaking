@@ -17,3 +17,29 @@
      flex-direction: column;
      padding: 1.5rem;
  }
+
+ .editor-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     margin-bottom: 1rem;
+ }
+
+.editor-title {
+     font-size: 1.5rem;
+     font-weight: 600;
+     border: none;
+     background: transparent;
+     color: var(--text-color);
+     outline: none;
+     width: 100%;
+}
+
+.editor-toolbar{
+    display: flex;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border-color);
+    align-items: center;
+    flex-wrap: wrap;
+}
