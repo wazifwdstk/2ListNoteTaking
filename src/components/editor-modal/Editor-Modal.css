@@ -1,7 +1,7 @@
 .modal-overlay {
      position: fixed;
      inset: 0;
-     background: rgba(0, 0, 0, 0.5);
+     background: rgba(0, 0, 0, 0.2);
      display: flex;
      justify-content: center;
      align-items: center;
@@ -42,4 +42,30 @@
     border-bottom: 1px solid var(--glass-border-color);
     align-items: center;
     flex-wrap: wrap;
+}
+
+.colour-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.5rem;
+}
+
+.colour-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.editor-content{
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    outline: none;
+    resize: none;
+    font-size: 1rem;
+    line-height: 1.5;
 }

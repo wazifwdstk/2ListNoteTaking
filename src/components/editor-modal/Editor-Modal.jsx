@@ -1,6 +1,7 @@
 import React from 'react';
 import './Editor-Modal.css';
-import { Check, Copy, Palette, X } from 'lucide-react';
+import { Check, Copy, Palette, Tag as TagIcon, X } from 'lucide-react';
+import { COLORS } from '../../utils/constant';
 
 const EditorModal = () => {
     return (
@@ -31,9 +32,36 @@ const EditorModal = () => {
                 <Palette size={16} opacity={0.6} />
 
                 <div className="colour-picker">
-                    
+                    {COLORS.map((c) => (
+                        <div
+                            key={c}
+                            className="colour-circle"
+                            style={{ background: c, border: '1px solid var(--text-color)' }}
+                        />
+                    ))}
+                </div>
+                <div style={{ width: '1px', height: '24px', background: 'var(--glass-border-color)', margin: '0 0.5rem' }}/>
+
+                <TagIcon size={16} opacity={0.6} />
+
+                <div className="tags-row" style={{ flex: 1}}>
+                    <span className="tags" style ={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        Tag
+                        <X size={12} cursor="pointer" />
+                    </span>
+
+                    <input
+                        type="text"
+                        placeholder="Add tag..."
+                        style={{background: 'transparent', border: 'none', outline: 'none', color: 'inherit'}}
+                    />
                 </div>
             </div>
+            <textarea
+                className="editor-content"
+                placeholder="Type your note here..."
+                autoFocus
+            />
         </div>
     </div>
     )
