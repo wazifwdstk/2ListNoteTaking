@@ -56,6 +56,11 @@
     height: 24px;
     border-radius: 50%;
     cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.color-circle.active {
+    border-radius: var(--text-color);
 }
 
 .editor-content{
@@ -68,4 +73,9 @@
     resize: none;
     font-size: 1rem;
     line-height: 1.5;
+}
+
+.colour-picker{
+    display: flex;
+    gap: 0.5rem;
 }
