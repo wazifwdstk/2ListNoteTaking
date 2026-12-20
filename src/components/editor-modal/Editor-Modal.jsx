@@ -78,7 +78,7 @@ const EditorModal = ({note: initialNote, onSave, onClose}) => {
                 <div className="tags-row" style={{ flex: 1}}>
                     {
                         note.tags.map(tag => (
-                            <span key={tag} className="tags" style ={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <span key={tag} className="tag" style ={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 #{tag}
                                 <X size={12} cursor="pointer" onClick={() => removeTag(tag)}/>
                             </span>

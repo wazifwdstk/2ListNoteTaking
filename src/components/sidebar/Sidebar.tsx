@@ -1,6 +1,6 @@
 import React from 'react';
 import './Sidebar.css';
-import {Search, Star, Heart, Trash2, Sun, Download, Moon} from "lucide-react";
+import {Search, Star, Trash2, Sun, Download, Moon} from "lucide-react";
 
 const Sidebar = ({theme, toggleTheme, activeTab, setActiveTab, exportNotes }) => {
     return (
@@ -23,7 +23,7 @@ const Sidebar = ({theme, toggleTheme, activeTab, setActiveTab, exportNotes }) =>
                 type="button"
                 onClick={() => setActiveTab('favourites')}
             >
-                <Heart size={20} />
+                <Star size={20} />
                 <span>Favourites</span>
             </button>
 

@@ -68,6 +68,11 @@ const App = () => {
     setNotes(prev => prev.map(n => n.id === id ? {...n, trash: true, pinned: false, favourite: false}: n ));
   }
 
+  const restoreFromTrash = (e, id) => {
+    e.stopPropagation();
+    setNotes(prev => prev.map(n => n.id === id ? {...n, trash: false} : n));
+  }
+
   const deleteForver = (e, id ) => {
     e.stopPropagation();
     setNotes(prev => prev.filter(n => n.id !== id));
@@ -86,7 +91,7 @@ const App = () => {
   const filterNotes = useMemo(() => {
     return notes.filter(note => {
       if(activeTab === 'notes') return !note.trash;
-      if(activeTab === 'favourite') return !note.trash && note.favourite;
+      if(activeTab === 'favourites') return !note.trash && note.favourite;
       if(activeTab === 'trash') return note.trash;
       return true; 
     }).filter(note => {
@@ -115,8 +120,17 @@ const App = () => {
       <Header 
         searchQuery= {searchQuery}
         setSearchQuery={setSearchQuery}
-        createNote={createNote}/>
-      <NoteList />
+        createNote={createNote}
+      />
+
+      <NoteList 
+        notes={filterNotes}
+        setEditingNote={setEditingNote}
+        toggleStatus={toggleStatus}
+        moveToTrash={moveToTrash}
+        restoreFromTrash={restoreFromTrash}
+        deleteForver={deleteForver}
+        />
     </div>
     {
       editingNote && (

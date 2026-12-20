@@ -94,3 +94,17 @@ body{
     background-color: rgba(128, 128, 128, 0.2);
 
 }
+
+.tags-row{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tag{
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: rgba(128, 128, 128, 0.25);
+}
