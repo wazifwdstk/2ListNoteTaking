@@ -18,12 +18,20 @@ const Sidebar = ({theme, toggleTheme, activeTab, setActiveTab, exportNotes }) =>
                 <span>All Notes</span>
             </button>
 
-            <button className="sidebar-btn" type="button">
+            <button
+                className={`sidebar-btn ${activeTab === 'favourites' ? 'active' : ''}`}
+                type="button"
+                onClick={() => setActiveTab('favourites')}
+            >
                 <Heart size={20} />
                 <span>Favourites</span>
             </button>
 
-            <button className="sidebar-btn" type="button">
+            <button
+                className={`sidebar-btn ${activeTab === 'trash' ? 'active' : ''}`}
+                type="button"
+                onClick={() => setActiveTab('trash')}
+            >
                 <Trash2 size={20} />
                 <span>Trash</span>
             </button>
@@ -36,7 +44,7 @@ const Sidebar = ({theme, toggleTheme, activeTab, setActiveTab, exportNotes }) =>
                     {theme === 'dark' ? <Sun size={20}/> : <Moon size={20} />}
                 </button>
 
-                <button className="icon-btn" title = 'Export Notes JSON'>
+                <button className="icon-btn" onClick={exportNotes}title = 'Export Notes JSON'>
                     <Download size={20} />
                 </button>
             </div>

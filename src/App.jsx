@@ -112,7 +112,10 @@ const App = () => {
       />
 
     <div className="main-content">
-      <Header />
+      <Header 
+        searchQuery= {searchQuery}
+        setSearchQuery={setSearchQuery}
+        createNote={createNote}/>
       <NoteList />
     </div>
     {
